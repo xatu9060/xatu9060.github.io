@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="마음쉼표 자가검진">
+    <title>자가검진 | 마음쉼표</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/self-check.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="logo" href="index.html">
+          <span class="logo-mark" aria-hidden="true">쉼</span>
+          마음쉼표
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          ☰ 메뉴
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+          <a href="index.html">홈</a>
+          <a href="cardnews.html">카드뉴스</a>
+          <a href="self-check.html" aria-current="page">자가검진</a>
+          <a href="quiz.html">O/X 퀴즈</a>
+          <a href="checklist.html">30일 체크리스트</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-intro">
+        <p class="eyebrow">마음쉼표 돌아보기</p>
+        <h1>자가검진</h1>
+        <p class="lead">
+          지난 2주 동안의 경험을 떠올리며 질문에 답해 주세요.
+        </p>
+      </section>
+
+      <section class="check-shell" aria-live="polite">
+        <!-- 자가검진 안내 화면 -->
+        <div id="check-intro">
+          <span class="placeholder-icon" aria-hidden="true">✓</span>
+          <h2>내 마음을 살펴보는 시간</h2>
+          <p>
+            우울증 자가검진입니다! 각 문제가 얼마나 자주 있었는지 선택해 주세요.
+          </p>
+          <button type="button" class="button primary" id="check-start">
+            검진 시작
+          </button>
+        </div>
+
+        <!-- 질문과 선택지는 js/self-check.js의 questions 배열에서 표시됩니다. -->
+        <div id="check-question" hidden>
+          <p class="eyebrow" id="question-progress"></p>
+          <div class="progress-track">
+            <span id="progress-fill"></span>
+          </div>
+          <h2 id="question-text"></h2>
+
+          <fieldset class="option-list">
+            <legend class="visually-hidden">답변 선택</legend>
+            <div id="question-options"></div>
+          </fieldset>
+
+          <p class="status-note" id="answer-error" hidden>
+            답변을 선택해 주세요.
+          </p>
+          <div class="button-row">
+            <button type="button" class="button secondary" id="check-prev">
+              이전
+            </button>
+            <button type="button" class="button primary" id="check-next">
+              다음
+            </button>
+          </div>
+        </div>
+
+        <div id="check-result" hidden>
+          <span class="placeholder-icon" aria-hidden="true">✓</span>
+          <p class="eyebrow">자가검진 결과</p>
+          <h2 id="result-title"></h2>
+          <p id="result-description"></p>
+          <p class="result-score" id="result-score"></p>
+          <p>자가검진은 증상을 살펴보는 데 쓰입니다. 진단은 실제 전문가와 상담해보세요.</p>
+          <p class="status-note" id="result-safety" hidden>
+            9번 응답은 총점과 관계없이 추가로 살펴볼 필요가 있어요. 믿을 만한 어른이나 전문가에게 이야기해 주세요. 지금 스스로를 해칠 것 같다면 혼자 있지 말고 가까이에 있는 어른에게 바로 알려 주세요.
+          </p>
+          <button type="button" class="button primary" id="check-restart">
+            다시 검사하기
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>마음쉼표</strong>
+        <p>잠시 쉬어 가며 마음을 살펴보는 공간</p>
+      </div>
+      <p>© <span id="year"></span> 마음쉼표</p>
+    </footer>
+  </body>
+</html>

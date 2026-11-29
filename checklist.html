@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="매일 하나씩 해보는 30일 마음 돌봄 활동">
+    <title>30일 마음 돌봄 체크리스트 | 마음쉼표</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/checklist.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="logo" href="index.html">
+          <span class="logo-mark" aria-hidden="true">쉼</span>
+          마음쉼표
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          ☰ 메뉴
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+          <a href="index.html">홈</a>
+          <a href="cardnews.html">카드뉴스</a>
+          <a href="self-check.html">자가검진</a>
+          <a href="quiz.html">O/X 퀴즈</a>
+          <a href="checklist.html" aria-current="page">30일 체크리스트</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-intro" aria-labelledby="checklist-title">
+        <h1 id="checklist-title">30일 마음 돌봄 체크리스트</h1>
+        <p class="lead">하루에 하나씩 해보세요. 쉬어 가거나 순서를 바꿔도 괜찮아요.</p>
+      </section>
+
+      <section class="check-shell" aria-label="30일 활동 목록">
+        <p id="checklist-progress" role="status"></p>
+        <p id="checklist-storage" class="status-note" role="status" hidden></p>
+        <div id="checklist-days" class="checklist-calendar"></div>
+        <div class="checklist-activity" id="checklist-activity" hidden>
+          <h2 id="checklist-day-title"></h2>
+          <p id="checklist-task"></p>
+          <label class="option">
+            <input type="checkbox" id="checklist-completed" aria-describedby="checklist-day-title">
+            <span>이 활동을 완료했어요</span>
+          </label>
+        </div>
+        <noscript>체크리스트를 사용하려면 자바스크립트를 켜 주세요.</noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>마음쉼표</strong>
+        <p>잠시 쉬어 가며 마음을 살펴보는 공간</p>
+      </div>
+      <p>© <span id="year"></span> 마음쉼표</p>
+    </footer>
+  </body>
+</html>
